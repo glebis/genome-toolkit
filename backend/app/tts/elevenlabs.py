@@ -4,6 +4,19 @@ import os
 from backend.app.tts.base import TTSProvider, TTSResult
 
 
+DEFAULT_VOICE = "eLDc7xhWxG2FElT3kUTj"
+
+# ElevenLabs retires its Default voices on 2026-12-31. Saved settings may still
+# hold these IDs, so send them to the replacement voice.
+_RETIRED_VOICES = {
+    "21m00Tcm4TlvDq8ikWAM": "eLDc7xhWxG2FElT3kUTj",  # Rachel -> Janet
+    "EXAVITQu4vr4xnSDxMaL": "OZ0L6eISlOejga3XjDFt",  # Sarah -> Talia
+    "ErXwobaYiN019PkySvjV": "gOupLcAkjEnguROwi4oS",  # Antoni -> Darian
+    "VR6AewLTigWG4xSOukaG": "8dEUmyPMdDdK91vboYih",  # Arnold -> Sawyer
+    "pNInz6obpgDQGcFmaJgB": "eGSd0uV8dNQnZuEEX9lu",  # Adam -> Adam (new ID)
+}
+
+
 def _get_api_key() -> str:
     key = os.environ.get("ELEVENLABS_API_KEY", "")
     if not key:
@@ -23,17 +36,18 @@ class ElevenLabsProvider(TTSProvider):
 
     def voices(self) -> list[dict]:
         return [
-            {"id": "21m00Tcm4TlvDq8ikWAM", "name": "Rachel", "description": "Female, calm, narration"},
-            {"id": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah", "description": "Female, soft, news"},
-            {"id": "ErXwobaYiN019PkySvjV", "name": "Antoni", "description": "Male, warm, narration"},
-            {"id": "VR6AewLTigWG4xSOukaG", "name": "Arnold", "description": "Male, deep, narration"},
-            {"id": "pNInz6obpgDQGcFmaJgB", "name": "Adam", "description": "Male, deep, clear"},
+            {"id": DEFAULT_VOICE, "name": "Janet", "description": "Female, professional, neutral"},
+            {"id": "OZ0L6eISlOejga3XjDFt", "name": "Talia", "description": "Female, warm, soft"},
+            {"id": "gOupLcAkjEnguROwi4oS", "name": "Darian", "description": "Male, warm, storytelling"},
+            {"id": "8dEUmyPMdDdK91vboYih", "name": "Sawyer", "description": "Male, storytelling"},
+            {"id": "eGSd0uV8dNQnZuEEX9lu", "name": "Adam", "description": "Male, firm, dominant"},
         ]
 
-    async def synthesize(self, text: str, voice: str = "21m00Tcm4TlvDq8ikWAM", emotion: str = "") -> TTSResult:
+    async def synthesize(self, text: str, voice: str = DEFAULT_VOICE, emotion: str = "") -> TTSResult:
         import httpx
 
         api_key = _get_api_key()
+        voice = _RETIRED_VOICES.get(voice, voice) or DEFAULT_VOICE
         url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}"
 
         async with httpx.AsyncClient() as client:
