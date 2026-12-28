@@ -180,7 +180,7 @@ def run_setup():
             print("    Note: ElevenLabs requires an API key. Set it above or via ELEVENLABS_API_KEY env var.")
         tts_voice = ask(
             "Voice ID (see /api/tts/voices for list)",
-            default=tts_voice if tts_voice else "21m00Tcm4TlvDq8ikWAM",
+            default=tts_voice if tts_voice else "eLDc7xhWxG2FElT3kUTj",
         )
     elif tts_provider == "deepgram":
         if not deepgram_key:
