@@ -4,7 +4,7 @@ from __future__ import annotations
 import urllib.request
 from pathlib import Path
 
-_CHAIN_URL = "https://hgdownload.cse.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz"
+_CHAIN_URL = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz"
 _CACHE_DIR = Path.home() / ".cache" / "genome-toolkit"
 _CHAIN_FILE = _CACHE_DIR / "hg38ToHg19.over.chain.gz"
 
